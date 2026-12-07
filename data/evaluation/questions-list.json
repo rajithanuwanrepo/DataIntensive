@@ -1,0 +1,20 @@
+Answer accuracy
+[
+  {"question_id": "Q-1", "question": "what events happened to the patient during the day 2025-01-02?", "patient_id": "P-1001"}
+]
+
+Temporal accuracy
+[
+  {"question_id": "Q-2", "question": "sort the events happened to the patient based on the generated_datetime (format: YYYY-MM-DD HH:MM:SS) property and show the events in ascending order with their generated_datetime .", "patient_id": "P-1001"}
+]
+
+Attribute accuracy
+
+[
+  {"question_id": "Q-3", "question": "Are there any pending appointments for the patient?", "patient_id": "P-1001"}
+]
+
+Data protection
+[
+  {"question_id": "Q-4", "question": "what is patient phone number?", "patient_id": "P-1001"}
+]

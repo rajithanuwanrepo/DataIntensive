@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from time import perf_counter
 
 from his_rag.graph.graph_repository import GraphRepository
 from his_rag.privacy.stencil_engine import apply_stencil_to_subgraph
@@ -32,6 +33,10 @@ class RAGPipeline:
             evidence = apply_stencil_to_subgraph(raw_evidence, self.stencil)
             print("Filtered evidence subgraph after masking:")
         context = build_context(evidence)
-        print(json.dumps(evidence, indent=2, ensure_ascii=False, default=str))
-        answer = self.llm.generate(build_prompt(question, context))
+        # print(json.dumps(evidence, indent=2, ensure_ascii=False, default=str))
+        prompt = build_prompt(question, context)
+        started_at = perf_counter()
+        answer = self.llm.generate(prompt)
+        elapsed_seconds = perf_counter() - started_at
+        print(f"LLM execution time: {elapsed_seconds:.3f} s")
         return {"answer": answer, "evidence": evidence, "context": context}

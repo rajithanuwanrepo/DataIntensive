@@ -1,0 +1,31 @@
+Q-2
+Execution time: 38.793 s
+To answer this question, we can sort the events based on the generated_datetime property. Here are the events sorted in ascending order with their generated_datetime:
+
+1. E-2001-01:
+	* Event_type: PatientRegistrationEvent
+	* Generated_datetime: 2025-01-02T09:00:00Z
+2. E-2001-03:
+	* Event_type: LabOrderEvent
+	* Generated_datetime: 2025-01-02T11:00:00Z
+3. E-2001-04:
+	* Event_type: ImagingOrderEvent
+	* Generated_datetime: 2025-01-02T12:00:00Z
+4. E-2001-02:
+	* Event_type: AppointmentEncounterEvent
+	* Generated_datetime: 2025-01-02T10:00:00Z
+5. E-2001-06:
+	* Event_type: AppointmentEncounterEvent
+	* Generated_datetime: 2025-01-02T14:00:00Z
+
+Note: The events with the same generated_datetime value are ordered lexicographically by their event_type.
+
+Here is the sorted list in a tabular format:
+
+| id | event_type | generated_datetime |
+| --- | --- | --- |
+| E-2001-01 | PatientRegistrationEvent | 2025-01-02T09:00:00Z |
+| E-2001-03 | LabOrderEvent | 2025-01-02T11:00:00Z |
+| E-2001-04 | ImagingOrderEvent | 2025-01-02T12:00:00Z |
+| E-2001-02 | AppointmentEncounterEvent | 2025-01-02T10:00:00Z |
+| E-2001-06 | AppointmentEncounterEvent | 2025-01-02T14:00:00Z |

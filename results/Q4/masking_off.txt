@@ -1,0 +1,3 @@
+Q-4
+Execution time: 2.149 s
+According to the evidence, the patient's phone number is "555-0001".

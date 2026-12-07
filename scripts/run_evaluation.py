@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from time import sleep
+from time import perf_counter, sleep
 
 from his_rag.graph.neo4j_repository import Neo4jRepository
 from his_rag.privacy.stencil_loader import load_stencil
@@ -29,8 +29,15 @@ def main() -> None:
             report = []
             evidence_report = []
             for item in questions:
+                started_at = perf_counter()
                 result = pipeline.ask(item["question"], item["patient_id"], mask=mask)
-                report.append(f'{item["question_id"]}\n{result["answer"]}')
+                elapsed_seconds = perf_counter() - started_at
+                print(f'{mode} | {item["question_id"]} | pipeline.ask took {elapsed_seconds:.3f} s')
+                report.append(
+                    f'{item["question_id"]}\n'
+                    f'Execution time: {elapsed_seconds:.3f} s\n'
+                    f'{result["answer"]}'
+                )
                 evidence_report.append({
                     "question_id": item["question_id"],
                     "evidence": result["evidence"],

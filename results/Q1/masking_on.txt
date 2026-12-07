@@ -1,0 +1,10 @@
+Q-1
+Execution time: 14.679 s
+Based on the evidence, the following events happened to the patient on 2025-01-02:
+
+1. A "PatientRegistrationEvent" occurred (E-2001-01).
+2. An "AppointmentEncounterEvent" occurred (E-2001-02), with an appointment status of "completed".
+3. A "LabOrderEvent" occurred (E-2001-03), with an order status of "ordered".
+4. An "ImagingOrderEvent" occurred (E-2001-04), with an order status of "ordered".
+
+These events are related to the patient "P-1001" through the "hasPatientRegistrationEvent", "hasAppointmentEncounterEvent", "hasLabOrderEvent", and "hasImagingOrderEvent" relationships, respectively.

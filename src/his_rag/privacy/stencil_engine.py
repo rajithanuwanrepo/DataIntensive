@@ -18,8 +18,8 @@ def apply_stencil_to_subgraph(
     properties are copied; unknown node and relationship types are excluded.
     """
     validate_stencil(stencil)
-    print("Evidence subgraph before masking:")
-    print(json.dumps(subgraph, indent=2, ensure_ascii=False, default=str))
+    # print("Evidence subgraph before masking:")
+    # print(json.dumps(subgraph, indent=2, ensure_ascii=False, default=str))
 
     node_rules = stencil["nodes"]
     nodes_by_id = {
