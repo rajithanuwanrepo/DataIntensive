@@ -94,3 +94,35 @@ def test_factory_rejects_unknown_mode(monkeypatch):
     monkeypatch.setenv("HIS_RAG_LLM_MODE", "unknown")
     with pytest.raises(ValueError, match="mock.*ollama"):
         create_llm_client()
+
+
+def test_ollama_collects_token_counts_and_converts_ns_in_one_call(monkeypatch):
+    transport = stub_response(monkeypatch, {
+        "response": "pending", "prompt_eval_count": 221, "eval_count": 8,
+        "prompt_eval_cached_count": 17, "load_duration": 1_500_000_000,
+        "prompt_eval_duration": 300_000_000, "eval_duration": 45_000_000,
+    })
+    generation = OllamaLLMClient("local").generate_with_metrics("question")
+    transport.assert_called_once()
+    assert generation.answer == "pending"
+    assert generation.input_tokens == 221
+    assert generation.output_tokens == 8
+    assert generation.cached_input_tokens == 17
+    assert generation.model_load_seconds == 1.5
+    assert generation.prompt_eval_seconds == 0.3
+    assert generation.llm_generation_seconds == 0.045
+
+
+def test_ollama_does_not_reuse_missing_or_invalid_measurements(monkeypatch):
+    client = OllamaLLMClient("local")
+    stub_response(monkeypatch, {"response": "one", "prompt_eval_count": 20, "eval_duration": 12})
+    client.generate_with_metrics("first")
+    stub_response(monkeypatch, {"response": "two", "eval_count": 0, "prompt_eval_duration": 0,
+                                "load_duration": -1, "prompt_eval_cached_count": True})
+    generation = client.generate_with_metrics("second")
+    assert generation.input_tokens is None
+    assert generation.output_tokens == 0
+    assert generation.prompt_eval_seconds == 0
+    assert generation.llm_generation_seconds is None
+    assert generation.model_load_seconds is None
+    assert generation.cached_input_tokens is None

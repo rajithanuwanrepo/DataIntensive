@@ -99,3 +99,22 @@ def test_pipeline_can_disable_masking_for_one_question() -> None:
     masked = pipeline.ask("P-1", mask=True)
     assert "Private" not in masked["context"]
     assert "Private" not in client.generate.call_args.args[0]
+
+
+@pytest.mark.parametrize("mask", [True, False])
+def test_stage_durations_and_unavailable_usage(monkeypatch, mask):
+    # Start, query parsed, graph retrieved, optionally filtered, prompt ready, answer ready.
+    clock = iter([0, 1, 3, 6, 7, 11] if mask else [0, 1, 3, 7, 11])
+    monkeypatch.setattr("his_rag.rag.rag_pipeline.perf_counter", lambda: next(clock))
+    stencil = {
+        "root_type": "Patient",
+        "nodes": {"Patient": {"properties": ["patient_id"]}},
+        "relationships": [],
+    }
+    metrics = RAGPipeline(FakeRepository(), stencil).ask("P-1", mask=mask)["metrics"]
+    assert metrics["retrieval_seconds"] == 2
+    assert metrics["stencil_seconds"] == (3 if mask else 0)
+    assert metrics["llm_request_seconds"] == 4
+    assert metrics["elapsed_seconds"] == 11
+    assert metrics["llm_generation_seconds"] is None
+    assert metrics["input_tokens"] is metrics["output_tokens"] is None

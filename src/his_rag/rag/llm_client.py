@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import dataclass
 from typing import Protocol
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -11,6 +12,17 @@ from urllib.request import Request, urlopen
 
 class LLMClient(Protocol):
     def generate(self, prompt: str) -> str: ...
+
+
+@dataclass(frozen=True)
+class Generation:
+    answer: str
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    model_load_seconds: float | None = None
+    prompt_eval_seconds: float | None = None
+    llm_generation_seconds: float | None = None
 
 
 class MockLLMClient:
@@ -37,6 +49,10 @@ class OllamaLLMClient:
         self.timeout = timeout
 
     def generate(self, prompt: str) -> str:
+        return self.generate_with_metrics(prompt).answer
+
+    def generate_with_metrics(self, prompt: str) -> Generation:
+        """Return usage from the same response as the answer, without shared state."""
         payload = {
             "model": self.model,
             "prompt": prompt,
@@ -74,7 +90,31 @@ class OllamaLLMClient:
         answer = result.get("response")
         if not isinstance(answer, str) or not answer.strip():
             raise RuntimeError("Ollama returned no answer text.")
-        return answer
+
+        def counter(name: str) -> int | None:
+            value = result.get(name)
+            return value if type(value) is int and value >= 0 else None
+
+        def seconds(name: str) -> float | None:
+            nanoseconds = counter(name)
+            return nanoseconds / 1_000_000_000 if nanoseconds is not None else None
+
+        return Generation(
+            answer=answer,
+            input_tokens=counter("prompt_eval_count"),
+            output_tokens=counter("eval_count"),
+            cached_input_tokens=counter("prompt_eval_cached_count"),
+            model_load_seconds=seconds("load_duration"),
+            prompt_eval_seconds=seconds("prompt_eval_duration"),
+            llm_generation_seconds=seconds("eval_duration"),
+        )
+
+
+def generate_with_metrics(client: LLMClient, prompt: str) -> Generation:
+    """Keep text-only clients compatible without guessing their token counts."""
+    if isinstance(client, OllamaLLMClient):
+        return client.generate_with_metrics(prompt)
+    return Generation(answer=client.generate(prompt))
 
 
 def create_llm_client() -> LLMClient:

@@ -44,6 +44,7 @@ def main() -> None:
             result = pipeline.ask(question, args.patient_id)
             print("************************************************************************")
             print(result["answer"])
+            print(json.dumps(result["metrics"], indent=2))
     finally:
         repository.close()
 

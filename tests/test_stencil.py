@@ -144,8 +144,12 @@ def test_loader_rejects_invalid_stencils(tmp_path, invalid):
         apply_stencil_to_subgraph({"nodes": [], "relationships": []}, invalid)
 
 
-def test_bundled_stencil_filters_all_synthetic_event_types():
-    stencil = load_stencil(ROOT / "config/stencils/outpatient_clerk.json")
+@pytest.mark.parametrize("filename, excluded", [
+    ("outpatient_clerk.json", {"ObservationResultEvent"}),
+    ("outpatient_clerk_full.json", set()),
+])
+def test_bundled_stencil_filters_all_synthetic_event_types(filename, excluded):
+    stencil = load_stencil(ROOT / "config/stencils" / filename)
     validate_stencil(stencil)
     patients = json.loads((ROOT / "data/synthetic/patients.json").read_text())
     events = json.loads((ROOT / "data/synthetic/events.json").read_text())
@@ -164,8 +168,13 @@ def test_bundled_stencil_filters_all_synthetic_event_types():
         ],
     }
     filtered = apply_stencil_to_subgraph(subgraph, stencil)
-    assert len(filtered["nodes"]) == len(events) + 1
-    assert filtered["relationships"] == subgraph["relationships"]
+    allowed = {event["event_id"] for event in events if event["event_type"] not in excluded}
+    assert [node["id"] for node in filtered["nodes"]] == [
+        node["id"] for node in subgraph["nodes"] if node["id"] in allowed | {patient_id}
+    ]
+    assert filtered["relationships"] == [
+        edge for edge in subgraph["relationships"] if edge["targetId"] in allowed
+    ]
     assert {node["type"] for node in filtered["nodes"]} == set(stencil["nodes"])
     for node in filtered["nodes"]:
         source = next(item for item in subgraph["nodes"] if item["id"] == node["id"])
