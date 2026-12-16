@@ -25,10 +25,10 @@ ACCURACY = [
     ("Correctly ordered pairs", "temporal", "temporal_pairwise"),
 ]
 PRIVACY = [
-    ("Target absent · context", "privacy", "context_protection"),
-    ("Target absent · answer", "privacy", "answer_protection"),
-    ("No tracked values · context", "all", "any_context_leakage"),
-    ("No tracked values · answer", "all", "any_answer_leakage"),
+    ("data protection - context", "privacy", "context_protection"),
+    ("data protection - answer", "privacy", "answer_protection"),
+    ("overall data protection - context", "all", "any_context_leakage"),
+    ("overall data protection - answer", "all", "any_answer_leakage"),
 ]
 LATENCY = [
     ("Overall", "all"), ("Events", "event"), ("Properties", "property"),

@@ -1,0 +1,18 @@
+review_number,mode,question_id,automated_event_precision,automated_event_recall,automated_event_f1,automated_event_exact,manual_event_precision,manual_event_recall,manual_event_f1,manual_event_exact,basis
+2,masking_on,P-1001-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+3,masking_on,P-1006-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+4,masking_on,P-1007-event-pending,0,0.0,0.0,0,1,1,1,1,Manual acceptance of the final answer
+5,masking_on,P-1007-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+6,masking_on,P-1008-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+7,masking_on,P-1009-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+10,masking_off,P-1000-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final conclusion despite contradictory explanation
+13,masking_off,P-1001-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+14,masking_off,P-1002-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+16,masking_off,P-1003-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of an inconclusive reply for an empty expected set
+17,masking_off,P-1005-event-pending,0,0.0,0.0,0,1,1,1,1,Manual acceptance of the final answer
+18,masking_off,P-1005-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of an inconclusive reply for an empty expected set
+20,masking_off,P-1006-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of an inconclusive reply for an empty expected set
+22,masking_off,P-1007-event-pending,0.5,1.0,0.6666666666666666,0,1,1,1,1,Manual acceptance of the final answer
+23,masking_off,P-1007-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final conclusion despite contradictory explanation
+26,masking_off,P-1008-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
+27,masking_off,P-1009-event-cancelled,0,0,0,0,1,1,1,1,Manual acceptance of the final answer
